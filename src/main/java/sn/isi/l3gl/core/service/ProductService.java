@@ -25,4 +25,12 @@ public class ProductService {
     public List<Product> listProducts() {
         return productRepository.findAll();
     }
+
+    @Transactional
+    public Product updateQuantity(Long id, Integer quantity) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Product not found with id: " + id));
+        product.setQuantity(quantity);
+        return productRepository.save(product);
+    }
 }
