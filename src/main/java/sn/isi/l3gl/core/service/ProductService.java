@@ -33,4 +33,10 @@ public class ProductService {
         product.setQuantity(quantity);
         return productRepository.save(product);
     }
+
+    public long countLowStockProducts() {
+        return productRepository.findAll().stream()
+                .filter(p -> p.getQuantity() != null && p.getQuantity() <= LOW_STOCK_THRESHOLD)
+                .count();
+    }
 }
