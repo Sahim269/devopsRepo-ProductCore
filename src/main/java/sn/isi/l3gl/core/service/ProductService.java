@@ -9,7 +9,6 @@ import java.util.List;
 
 @Service
 public class ProductService {
-
     private static final int LOW_STOCK_THRESHOLD = 5;
 
     private final ProductRepository productRepository;
