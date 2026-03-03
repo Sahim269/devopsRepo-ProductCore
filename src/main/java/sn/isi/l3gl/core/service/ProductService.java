@@ -22,21 +22,4 @@ public class ProductService {
         return productRepository.save(product);
     }
 
-    public List<Product> listProducts() {
-        return productRepository.findAll();
-    }
-
-    @Transactional
-    public Product updateQuantity(Long id, Integer quantity) {
-        Product product = productRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Product not found with id: " + id));
-        product.setQuantity(quantity);
-        return productRepository.save(product);
-    }
-
-    public long countLowStockProducts() {
-        return productRepository.findAll().stream()
-                .filter(p -> p.getQuantity() != null && p.getQuantity() <= LOW_STOCK_THRESHOLD)
-                .count();
-    }
 }
